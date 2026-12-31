@@ -110,7 +110,7 @@ const skills: TSkill[] = [
 ];
 
 const backgroundText =
-  'I am a full-stack engineer with <strong class="font-bold text-black dark:text-white">5 years of experience</strong> in developing scalable web applications. ' +
+  'I am a full-stack developer with <strong class="font-bold text-black dark:text-white">5 years of experience</strong> in developing scalable web applications. ' +
   ' My employment history scales across multiple settings; from working for a large enterprise, to creating my own' +
   ' company, and to most recently working in a fast-paced environment at a startup.' +
   ' My focus is centered around creating <strong class="font-bold text-black dark:text-white">modern solutions</strong>' +
@@ -154,7 +154,7 @@ export default function Home() {
               className="text-xl leading-relaxed text-muted-foreground"
               variants={fadeInUpAnimation()}
             >
-              A passionate Software Engineer specializing in building
+              A passionate Software Developer specializing in building
               exceptional digital experiences.
             </motion.p>
           </div>

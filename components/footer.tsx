@@ -43,7 +43,7 @@ export function Footer() {
             <div className="space-y-4">
               <h3 className="text-lg font-semibold">Gabriel Magnan</h3>
               <p className="max-w-xs text-sm text-muted-foreground">
-                Software engineer specializing in building exceptional digital
+                Software developer specializing in building exceptional digital
                 experiences.
               </p>
             </div>

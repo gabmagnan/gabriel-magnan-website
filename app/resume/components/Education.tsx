@@ -4,14 +4,13 @@ import type { TEducation } from '@/types/education';
 
 const education: TEducation[] = [
   {
-    degree: 'Master engineering in Electronics and Industrial Computer Science',
+    degree: "Master's in Electronics and Industrial Computer Science",
     school: 'Polytech Sorbonne Université',
     period: '2017 - 2020',
     location: 'Paris, France',
   },
   {
-    degree:
-      'Two-year university diploma in Electronics and Electronical Engineering',
+    degree: 'Two-year university diploma in Electronics',
     school: 'Université Paris-Saclay',
     location: 'Paris, France',
     period: '2015 - 2017',

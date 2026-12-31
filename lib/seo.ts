@@ -25,7 +25,7 @@ export function generateMetadata({
 
   const defaultKeywords = [
     'Gabriel Magnan',
-    'Software Engineer',
+    'Software Developer',
     'Web Developer',
     'Full Stack Developer',
     'React',
@@ -98,11 +98,11 @@ export function generateStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Gabriel Magnan',
-    jobTitle: 'Software Engineer',
+    jobTitle: 'Software Developer',
     url: BASE_URL,
     image: `${BASE_URL}/assets/profile_picture.webp`,
     description:
-      'Full-stack software engineer specializing in modern web development, with 5 years of experience building scalable applications.',
+      'Full-stack software developer specializing in modern web development, with 5 years of experience building scalable applications.',
     sameAs: [
       'https://github.com/gabrielmagnan',
       'https://www.linkedin.com/in/gabriel-magnan/',
@@ -136,7 +136,7 @@ export function generateStructuredData() {
     '@type': 'WebSite',
     name: 'Gabriel Magnan Portfolio',
     description:
-      'Professional portfolio of Gabriel Magnan, a software engineer specializing in web development.',
+      'Professional portfolio of Gabriel Magnan, a software developer specializing in web development.',
     url: BASE_URL,
     author: {
       '@type': 'Person',
@@ -148,11 +148,11 @@ export function generateStructuredData() {
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: 'Gabriel Magnan - Software Engineer',
+    name: 'Gabriel Magnan - Software Developer',
     url: BASE_URL,
     logo: `${BASE_URL}/assets/profile_picture.webp`,
     description:
-      'Professional software engineering services specializing in web development.',
+      'Professional software development services specializing in web development.',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'FR',

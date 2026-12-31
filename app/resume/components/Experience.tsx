@@ -156,7 +156,7 @@ const experience: TExperience[] = [
     period: '2022',
     location: 'Paris, France',
     description:
-      '<div class="mt-0">• <strong class="font-bold text-black dark:text-white">Engineered large-scale web' +
+      '<div class="mt-0">• <strong class="font-bold text-black dark:text-white">Built large-scale web' +
       ' solutions</strong> for clients with millions of users, delivering seamless, high-performance experience and' +
       ' intuitive user interfaces.\n\n</div> ' +
       '<div class="mt-3">• <strong class="font-bold text-black dark:text-white">Led end-to-end custom software' +

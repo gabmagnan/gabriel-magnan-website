@@ -22,14 +22,14 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Gabriel Magnan | Software Engineer',
+    default: 'Gabriel Magnan | Software Developer',
     template: '%s | Gabriel Magnan',
   },
   description:
-    'Professional portfolio of Gabriel Magnan, a full-stack software engineer with 5 years of experience specializing in modern web development, React, Next.js, and building scalable applications.',
+    'Professional portfolio of Gabriel Magnan, a full-stack software developer with 5 years of experience specializing in modern web development, React, Next.js, and building scalable applications.',
   keywords: [
     'Gabriel Magnan',
-    'Software Engineer',
+    'Software Developer',
     'Web Developer',
     'Full Stack Developer',
     'React',
@@ -57,25 +57,25 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: BASE_URL,
-    title: 'Gabriel Magnan | Software Engineer',
+    title: 'Gabriel Magnan | Software Developer',
     description:
-      'Professional portfolio of Gabriel Magnan, a full-stack software engineer with 5 years of experience specializing in modern web development and scalable applications.',
+      'Professional portfolio of Gabriel Magnan, a full-stack software developer with 5 years of experience specializing in modern web development and scalable applications.',
     siteName: 'Gabriel Magnan Portfolio',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Gabriel Magnan - Software Engineer',
+        alt: 'Gabriel Magnan - Software Developer',
         type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gabriel Magnan | Software Engineer',
+    title: 'Gabriel Magnan | Software Developer',
     description:
-      'Professional portfolio of Gabriel Magnan, a full-stack software engineer specializing in modern web development.',
+      'Professional portfolio of Gabriel Magnan, a full-stack software developer specializing in modern web development.',
     creator: '@gabrielmagnan',
     images: ['/images/og-image.jpg'],
   },
