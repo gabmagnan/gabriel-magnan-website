@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { LinkedinIcon } from 'lucide-react';
 import profile_picture from '$/assets/profile_picture.webp';
+import { LinkedinIcon } from '@/components/linkedin-icon';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { type TSkill } from '@/types/skill';
@@ -145,13 +145,13 @@ export default function Home() {
         >
           <div className="space-y-4">
             <motion.h1
-              className="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-5xl font-bold leading-tight tracking-tight text-transparent md:leading-[1.2]"
+              className="from-primary bg-gradient-to-r to-purple-600 bg-clip-text text-5xl leading-tight font-bold tracking-tight text-transparent md:leading-[1.2]"
               variants={fadeInUpAnimation()}
             >
               {`Hi, I'm Gabriel Magnan 👋`}
             </motion.h1>
             <motion.p
-              className="text-xl leading-relaxed text-muted-foreground"
+              className="text-muted-foreground text-xl leading-relaxed"
               variants={fadeInUpAnimation()}
             >
               A passionate Software Developer specializing in building
@@ -177,7 +177,7 @@ export default function Home() {
           />
           <motion.div
             animate={{ opacity: 0.1 }}
-            className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-purple-600"
+            className="from-primary absolute inset-0 rounded-full bg-gradient-to-r to-purple-600"
             initial={{ opacity: 0 }}
             transition={{ duration: 1 }}
           />
@@ -199,15 +199,15 @@ export default function Home() {
         </motion.h2>
         <div className="xs:px-2 grid justify-center gap-8 md:grid-cols-[60%_40%] md:px-4">
           <motion.div variants={fadeInUpAnimation()}>
-            <Card className="h-full space-y-4 bg-card/50 p-6 backdrop-blur-sm">
+            <Card className="bg-card/50 h-full space-y-4 p-6 backdrop-blur-sm">
               <h3 className="text-xl font-semibold">Background</h3>
-              <p className="leading-relaxed text-muted-foreground">
+              <p className="text-muted-foreground leading-relaxed">
                 {formatDescription(backgroundText)}
               </p>
             </Card>
           </motion.div>
           <motion.div variants={fadeInUpAnimation()}>
-            <Card className="h-full space-y-4 bg-card/50 p-6 backdrop-blur-sm">
+            <Card className="bg-card/50 h-full space-y-4 p-6 backdrop-blur-sm">
               <h3 className="text-xl font-semibold">Skills</h3>
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill: TSkill) => (
@@ -249,7 +249,7 @@ export default function Home() {
                 target="_blank"
                 variants={fadeInUpAnimation()}
               >
-                <Card className="h-full bg-card/50 p-6 backdrop-blur-sm">
+                <Card className="bg-card/50 h-full p-6 backdrop-blur-sm">
                   <div className="space-y-4">
                     <Icon className={`size-8 ${profile.color}`} />
                     <div>

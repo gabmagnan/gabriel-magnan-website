@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { LinkedinIcon, MailIcon, MoonIcon, SunIcon } from 'lucide-react';
+import { MailIcon, MoonIcon, SunIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import CustomLink from '@/components/CustomLink';
+import { LinkedinIcon } from '@/components/linkedin-icon';
 import { Button } from '@/components/ui/button';
 import { type TSocialLink } from '@/types/socialLink';
 import { fadeInUpAnimation } from '@/utils/animations';
@@ -28,7 +29,7 @@ export function Footer() {
 
   return (
     <motion.footer
-      className="border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+      className="bg-background/95 supports-[backdrop-filter]:bg-background/60 border-t backdrop-blur"
       initial="hidden"
       variants={fadeInUpAnimation({
         hidden: { opacity: 0, y: 20 },
@@ -42,7 +43,7 @@ export function Footer() {
           <div className="grid gap-8 md:grid-cols-[1fr_auto_1fr]">
             <div className="space-y-4">
               <h3 className="text-lg font-semibold">Gabriel Magnan</h3>
-              <p className="max-w-xs text-sm text-muted-foreground">
+              <p className="text-muted-foreground max-w-xs text-sm">
                 Software developer specializing in building exceptional digital
                 experiences.
               </p>
@@ -53,23 +54,15 @@ export function Footer() {
               <ul className="space-y-2">
                 <li>
                   <Link
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                     href="/"
                   >
                     About
                   </Link>
                 </li>
-                {/*<li>
-                  <Link
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    href="/portfolio"
-                  >
-                    Portfolio
-                  </Link>
-                </li>*/}
                 <li>
                   <Link
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                     href="/resume"
                   >
                     Resume
@@ -77,7 +70,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                     href="/contact"
                   >
                     Contact
@@ -94,7 +87,7 @@ export function Footer() {
                   return (
                     <CustomLink
                       key={link.name}
-                      className="text-muted-foreground transition-colors hover:text-foreground"
+                      className="text-muted-foreground hover:text-foreground transition-colors"
                       href={link.href}
                       rel="noopener noreferrer"
                       target="_blank"
@@ -115,11 +108,11 @@ export function Footer() {
               variant="ghost"
               onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             >
-              <SunIcon className="size-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <MoonIcon className="absolute size-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <SunIcon className="size-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+              <MoonIcon className="absolute size-5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
               <span className="sr-only">Toggle theme</span>
             </Button>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               © {currentYear} Gabriel Magnan. All rights reserved.
             </p>
           </div>

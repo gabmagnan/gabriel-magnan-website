@@ -1,7 +1,7 @@
-import { type LucideIcon } from 'lucide-react';
+import { type ComponentType } from 'react';
 
 export type TSocialLink = {
   name: string;
   href: string;
-  icon: LucideIcon;
+  icon: ComponentType<{ className?: string }>;
 };

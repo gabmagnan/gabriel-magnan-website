@@ -14,7 +14,7 @@ import {
 import { cn } from '@/lib/utils';
 
 type Route = {
-  href: '/' | '/portfolio' | '/resume' | '/contact';
+  href: '/' | '/resume' | '/contact';
   label: string;
 };
 
@@ -23,10 +23,6 @@ const routes: Route[] = [
     href: '/',
     label: 'About',
   },
-  // {
-  //   href: '/portfolio',
-  //   label: 'Portfolio',
-  // },
   {
     href: '/resume',
     label: 'Resume',
@@ -42,7 +38,7 @@ export function Navigation() {
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
       <div className="container mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <nav className="flex h-16 items-center justify-between">
           <Link className="text-xl font-bold" href="/">
@@ -55,7 +51,7 @@ export function Navigation() {
               <Link
                 key={route.href}
                 className={cn(
-                  'transition-colors hover:text-foreground/80',
+                  'hover:text-foreground/80 transition-colors',
                   pathname === route.href
                     ? 'text-foreground'
                     : 'text-foreground/60'
@@ -82,7 +78,7 @@ export function Navigation() {
                   <Link
                     key={route.href}
                     className={cn(
-                      'rounded-md px-2 py-1 text-lg font-medium transition-colors hover:text-foreground/80',
+                      'hover:text-foreground/80 rounded-md px-2 py-1 text-lg font-medium transition-colors',
                       pathname === route.href
                         ? 'bg-secondary text-foreground'
                         : 'text-foreground/60'
