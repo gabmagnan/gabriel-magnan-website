@@ -1,47 +1,21 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { HomeIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { en } from '@/content/en';
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
+export const metadata = { title: en.notFound.title };
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[80vh] items-center justify-center">
-      <motion.div
-        animate="visible"
-        className="max-w-md space-y-6 px-6 text-center"
-        initial="hidden"
-        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+    <div className="max-w-200 pt-14 pb-24 desk:pt-24 desk:pb-36">
+      <h1 className="text-[clamp(42px,5.4vw,78px)] leading-none tracking-[-.03em] text-balance">
+        {en.notFound.title}
+      </h1>
+      <p className="mt-6 text-[21px] text-mute">{en.notFound.text}</p>
+      <Link
+        className="mt-8 inline-flex min-h-13.5 items-center rounded-full bg-paper px-7 font-bold text-ink transition-colors hover:bg-white focus-visible:outline-paper"
+        href="/"
       >
-        <motion.h1
-          className="text-8xl font-bold text-muted-foreground/20"
-          variants={fadeIn}
-        >
-          404
-        </motion.h1>
-
-        <motion.div className="space-y-2" variants={fadeIn}>
-          <h2 className="text-2xl font-semibold">Page Not Found</h2>
-          <p className="text-muted-foreground">
-            {`The page you're looking for doesn't exist or has been moved.`}
-          </p>
-        </motion.div>
-
-        <motion.div variants={fadeIn}>
-          <Button asChild>
-            <Link href="/">
-              <HomeIcon className="mr-2 size-4" />
-              Back to Home
-            </Link>
-          </Button>
-        </motion.div>
-      </motion.div>
+        {en.notFound.back}
+      </Link>
     </div>
   );
 }

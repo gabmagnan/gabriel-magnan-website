@@ -1,127 +1,46 @@
-# Gabriel Magnan's Portfolio
+# gabrielmagnan.com
 
-A modern, responsive portfolio website built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion.
+Personal site of Gabriel Magnan, software developer in Montréal.
 
-## Features
+Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4. Pages are static; only the mobile menu and the contact form run JavaScript in the browser. The scroll motion is plain CSS and is off for visitors who ask for reduced motion.
 
-- 🌓 Dark mode by default
-- 📱 Fully responsive design
-- 🎨 Modern UI with Tailwind CSS and shadcn/ui
-- 🔄 Smooth page transitions and animations with Framer Motion
-- 🎯 SEO optimized with Next.js metadata
-- 📄 Dynamic content sections (About, Portfolio, Resume, Contact)
-- 🎨 Beautiful, production-ready design
-- 🚀 Static site export for optimal performance
+## Start
 
-## Tech Stack
-
-- **Framework**: Next.js 15
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **UI Components**: shadcn/ui
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Font**: JetBrains Mono
-- **Deployment**: Static Export
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18.17 or later
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/gabmagnan/gabriel-magnan-website.git
-```
-
-2. Install dependencies:
+Requires Node.js 22 or later.
 
 ```bash
 npm install
-# or
-yarn install
-```
-
-3. Create a `.env.local` file in the root directory with the following variables:
-
-```bash
-# Access Control
-ACCESS_PASSWORD=your_access_password_here
-
-# Email Configuration (Gmail SMTP)
-GMAIL_USER=your_email@gmail.com
-GMAIL_PASS=your_gmail_app_password
-
-# SEO - Google Search Console
-# Get this from: https://search.google.com/search-console
-# Choose "HTML tag" verification method and copy the code
-GOOGLE_VERIFICATION_CODE=your_google_verification_code_here
-```
-
-4. Start the development server:
-
-```bash
 npm run dev
-# or
-yarn dev
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Building for Production
+The contact form and the resume need these values in `.env.local`:
 
 ```bash
+GMAIL_USER=            # address that receives the messages
+GMAIL_PASS=            # Gmail app password
+GOOGLE_VERIFICATION_CODE=  # optional, Google Search Console
+```
+
+## Where things are
+
+| Path                              | What it holds                                    |
+| --------------------------------- | ------------------------------------------------ |
+| `content/en.ts`                   | Every text of the site                           |
+| `components/experience-panel.tsx` | The coloured panels of the home page             |
+| `app/globals.css`                 | Colours, type and scroll motion                  |
+| `app/contact/`                    | Contact form and the server action that sends it |
+| `lib/seo.ts`                      | Page metadata and structured data                |
+| `public/work/`                    | Company logos and app screenshots                |
+
+After changing `content/en.ts`, run `npm run files` to remake the resume PDF and the link preview image. It needs Google Chrome.
+
+## Checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run format:check
 npm run build
-# or
-yarn build
 ```
 
-The static output will be generated in the `out` directory.
-
-## Project Structure
-
-```
-├── app/                # Next.js 15 app directory
-│   ├── contact/       # Contact page
-│   ├── portfolio/     # Portfolio page
-│   ├── resume/        # Resume page
-│   └── layout.tsx     # Root layout
-├── components/        # React components
-│   ├── ui/           # UI components
-│   ├── navigation.tsx # Navigation component
-│   └── footer.tsx    # Footer component
-├── lib/              # Utility functions
-├── public/           # Static assets
-└── styles/           # Global styles
-```
-
-## Performance
-
-- Optimized images with Next.js Image component
-- Static site generation for fast page loads
-- Responsive images with appropriate sizes
-- Efficient animations with Framer Motion
-
-## SEO
-
-- Meta tags for social sharing
-- Structured data with Schema.org
-- Sitemap generation
-- Robots.txt configuration
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- [Next.js](https://nextjs.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [shadcn/ui](https://ui.shadcn.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Lucide Icons](https://lucide.dev/)
+The logos and app screenshots belong to their owners.
