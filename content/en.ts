@@ -64,18 +64,19 @@ export const en: Content = {
         main: ['React Native', 'TypeScript', 'Swift', 'Kotlin', 'CircleCI'],
         others: ['React', 'MySQL'],
       },
-      shots: [
-        {
-          image: 'dialogue-app',
-          alt: 'Mental Health page of the Dialogue app',
-          caption: 'The Dialogue app, written in React Native',
-        },
-        {
-          image: 'sunlife-app',
-          alt: 'Health Services page of the my Sunlife app',
-          caption: 'my Sunlife, the native app we integrated it into',
-        },
-      ],
+      shots: {
+        images: [
+          {
+            image: 'sunlife-health',
+            alt: 'Health Services page of the my Sunlife app',
+          },
+          {
+            image: 'dialogue-in-sunlife',
+            alt: 'Home page of Dialogue, opened inside the my Sunlife app',
+          },
+        ],
+        caption: 'Dialogue app integrated into my Sunlife',
+      },
     },
     {
       id: 'artmajeur',
@@ -107,18 +108,19 @@ export const en: Content = {
         main: ['React', 'Next.js', 'TypeScript', 'Python'],
         others: ['React Native', 'MongoDB', 'GraphQL', 'Stripe', 'GCP'],
       },
-      shots: [
-        {
-          image: 'artmajeur-artwork',
-          alt: 'A painting for sale in the ArtMajeur app',
-          caption: 'An artwork page in the ArtMajeur app',
-        },
-        {
-          image: 'artmajeur-selection',
-          alt: 'Photographs and paintings selected by a curator in the ArtMajeur app',
-          caption: 'A selection made by a curator',
-        },
-      ],
+      shots: {
+        images: [
+          {
+            image: 'artmajeur-artwork',
+            alt: 'A painting for sale in the ArtMajeur app',
+          },
+          {
+            image: 'artmajeur-selection',
+            alt: 'Photographs and paintings selected by a curator in the ArtMajeur app',
+          },
+        ],
+        caption: 'ArtMajeur app',
+      },
     },
     {
       id: 'gravity-agency',

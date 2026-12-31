@@ -166,11 +166,16 @@ export function ExperiencePanel({ experience }: { experience: Experience }) {
             <div>
               {heading}
               {metric}
-              <div className="mt-8.5 flex gap-4.5 perspective-[1300px] desk:gap-7">
-                {shots?.map((shot) => (
-                  <Device key={shot.image} {...shot} />
-                ))}
-              </div>
+              <figure className="mt-8.5">
+                <div className="flex gap-4.5 perspective-[1300px] desk:gap-7">
+                  {shots?.images.map((shot) => (
+                    <Device key={shot.image} {...shot} />
+                  ))}
+                </div>
+                <figcaption className="mt-4.5 text-[15px] leading-normal italic">
+                  {shots?.caption}
+                </figcaption>
+              </figure>
             </div>
             <div>
               {lead}

@@ -11,6 +11,7 @@ import { SITE_URL } from '@/lib/site';
 
 const redHat = Red_Hat_Display({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
   variable: '--font-red-hat',
 });
 

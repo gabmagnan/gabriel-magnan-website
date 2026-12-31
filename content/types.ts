@@ -12,11 +12,14 @@ export type Experience = {
   metric: { value: string; label: string };
   rows: { term: string; text: string; logo?: 'sunlife' }[];
   technologies: { main: string[]; others: string[] };
-  shots?: { image: ShotId; alt: string; caption: string }[];
+  shots?: { images: { image: ShotId; alt: string }[]; caption: string };
 };
 
 export type ShotId =
-  'dialogue-app' | 'sunlife-app' | 'artmajeur-artwork' | 'artmajeur-selection';
+  | 'sunlife-health'
+  | 'dialogue-in-sunlife'
+  | 'artmajeur-artwork'
+  | 'artmajeur-selection';
 
 export type Content = {
   meta: {
