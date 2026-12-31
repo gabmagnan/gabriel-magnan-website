@@ -14,24 +14,17 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "files": "node --env-file=.env.local scripts/make-files.ts"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.1.2",
-    "@radix-ui/react-dialog": "^1.1.1",
-    "@radix-ui/react-slot": "^1.1.0",
-    "@radix-ui/react-toast": "^1.2.1",
     "@vercel/analytics": "^2.0.1",
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "framer-motion": "^15.1.0",
     "lucide-react": "^1.98.0",
     "next": "^16.5.3",
-    "next-themes": "^0.4.6",
     "nodemailer": "^11.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.94.0",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
@@ -49,8 +42,8 @@
     "postcss": "^8.5.6",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "tailwindcss-animate": "^1.0.7",
     "typescript": "~6.0.3"
   },
   "lint-staged": {
@@ -61,5 +54,6 @@
     "*.{json,css,md}": [
       "prettier --write"
     ]
-  }
+  },
+  "type": "module"
 }

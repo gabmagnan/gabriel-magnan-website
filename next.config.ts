@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: '/resume', destination: '/about', permanent: true },
+      {
+        source: '/gabriel_magnan_resume.pdf',
+        destination: '/gabriel-magnan-resume.pdf',
+        permanent: true,
+      },
       { source: '/portfolio', destination: '/', permanent: false },
       { source: '/password', destination: '/', permanent: false },
     ];

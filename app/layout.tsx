@@ -1,143 +1,45 @@
 import './globals.css';
 import { type ReactNode } from 'react';
-import { JetBrains_Mono } from 'next/font/google';
-import Head from 'next/head';
-import { Analytics } from '@vercel/analytics/react';
-import Schema from '@/app/schema';
+import { type Metadata, type Viewport } from 'next';
+import { Red_Hat_Display } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import { Footer } from '@/components/footer';
-import { Navigation } from '@/components/navigation';
-import { ThemeProvider } from '@/components/theme-provider';
-import { Toaster } from '@/components/ui/toaster';
-import { BASE_URL, GOOGLE_VERIFICATION_CODE } from '@/env-constants';
-import type { Metadata } from 'next';
+import { Header } from '@/components/header';
+import { en } from '@/content/en';
+import { structuredData } from '@/lib/seo';
+import { SITE_URL } from '@/lib/site';
 
-const jetbrainsMono = JetBrains_Mono({
+const redHat = Red_Hat_Display({
   subsets: ['latin'],
-  display: 'swap',
-  preload: true,
-  adjustFontFallback: true,
-  variable: '--font-jetbrains',
+  variable: '--font-red-hat',
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
-  title: {
-    default: 'Gabriel Magnan | Software Developer',
-    template: '%s | Gabriel Magnan',
-  },
-  description:
-    'Professional portfolio of Gabriel Magnan, a full-stack software developer with 5 years of experience specializing in modern web development, React, Next.js, and building scalable applications.',
-  keywords: [
-    'Gabriel Magnan',
-    'Software Developer',
-    'Web Developer',
-    'Full Stack Developer',
-    'React',
-    'Next.js',
-    'Node.js',
-    'TypeScript',
-    'JavaScript',
-    'Python',
-    'AWS',
-    'Docker',
-    'MongoDB',
-    'GraphQL',
-    'Firebase',
-  ],
-  authors: [{ name: 'Gabriel Magnan', url: BASE_URL }],
-  creator: 'Gabriel Magnan',
-  publisher: 'Gabriel Magnan',
-  category: 'technology',
-  formatDetection: {
-    telephone: false,
-    email: false,
-    address: false,
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: BASE_URL,
-    title: 'Gabriel Magnan | Software Developer',
-    description:
-      'Professional portfolio of Gabriel Magnan, a full-stack software developer with 5 years of experience specializing in modern web development and scalable applications.',
-    siteName: 'Gabriel Magnan Portfolio',
-    images: [
-      {
-        url: '/images/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Gabriel Magnan - Software Developer',
-        type: 'image/jpeg',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Gabriel Magnan | Software Developer',
-    description:
-      'Professional portfolio of Gabriel Magnan, a full-stack software developer specializing in modern web development.',
-    creator: '@gabrielmagnan',
-    images: ['/images/og-image.jpg'],
-  },
-  alternates: {
-    canonical: BASE_URL,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    nocache: false,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: GOOGLE_VERIFICATION_CODE,
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: en.meta.title, template: '%s | Gabriel Magnan' },
+  description: en.meta.description,
+  authors: [{ name: 'Gabriel Magnan', url: SITE_URL }],
+  verification: { google: process.env.GOOGLE_VERIFICATION_CODE },
 };
+
+export const viewport: Viewport = { themeColor: '#131416' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html suppressHydrationWarning lang="en">
-      <Head>
-        <link href="/favicon.ico" rel="icon" sizes="16x16" />
-        <link
-          href="/apple-touch-icon.png"
-          rel="apple-touch-icon"
-          sizes="180x180"
-          type="image/png"
+    <html className={redHat.variable} lang="en">
+      <body className="font-sans antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData(en)).replace(/</g, '\\u003c'),
+          }}
+          type="application/ld+json"
         />
-        <link
-          href="/android-icon.png"
-          rel="icon"
-          sizes="192x192"
-          type="image/png"
-        />
-        <link href="/site.webmanifest" rel="manifest" />
-        <meta content="#000000" name="theme-color" />
-      </Head>
-      <body className={`${jetbrainsMono.variable} font-mono`}>
-        <Schema />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-        >
-          <div className="flex min-h-screen flex-col">
-            <Navigation />
-            <main className="flex-1 bg-background">
-              <div className="container mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-                {children}
-                <Analytics />
-              </div>
-            </main>
-            <Footer />
-          </div>
-          <Toaster />
-        </ThemeProvider>
+        <div className="mx-auto max-w-310 px-5 desk:px-8">
+          <Header nav={en.nav} />
+          <main>{children}</main>
+          <Footer text={en.footer} />
+        </div>
+        <Analytics />
       </body>
     </html>
   );

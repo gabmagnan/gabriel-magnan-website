@@ -1,172 +1,67 @@
-import { BASE_URL, GOOGLE_VERIFICATION_CODE } from '@/env-constants';
-import type { Metadata } from 'next';
+import { type Metadata } from 'next';
+import { type Content } from '@/content/types';
+import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from '@/lib/site';
 
-interface SEOProps {
-  title: string;
-  description: string;
-  path?: string;
-  image?: string;
-  noindex?: boolean;
-  keywords?: string[];
-  type?: 'website' | 'article' | 'profile';
-}
+type PageSeo = { title: string; description: string; path: string };
 
-export function generateMetadata({
-  title,
-  description,
-  path = '',
-  image = '/images/og-image.jpg',
-  noindex = false,
-  keywords = [],
-  type = 'website',
-}: SEOProps): Metadata {
-  const url = `${BASE_URL}${path}`;
-  const fullTitle = path ? `${title} | Gabriel Magnan` : title;
-
-  const defaultKeywords = [
-    'Gabriel Magnan',
-    'Software Developer',
-    'Web Developer',
-    'Full Stack Developer',
-    'React',
-    'Next.js',
-    'TypeScript',
-    'Node.js',
-  ];
-
+// Titles of inner pages get " | Gabriel Magnan" from the template in app/layout.tsx.
+export function pageMetadata({ title, description, path }: PageSeo): Metadata {
+  const shared = path === '/' ? title : `${title} | Gabriel Magnan`;
   return {
-    title: fullTitle,
+    title,
     description,
-    keywords: [...defaultKeywords, ...keywords],
-    authors: [{ name: 'Gabriel Magnan', url: BASE_URL }],
-    creator: 'Gabriel Magnan',
-    publisher: 'Gabriel Magnan',
-    formatDetection: {
-      telephone: false,
-      email: false,
-      address: false,
-    },
-    metadataBase: new URL(BASE_URL),
-    alternates: {
-      canonical: url,
-    },
+    alternates: { canonical: path },
     openGraph: {
-      type,
-      locale: 'en_US',
-      url,
-      title: fullTitle,
+      type: 'website',
+      locale: 'en_CA',
+      siteName: 'Gabriel Magnan',
+      title: shared,
       description,
-      siteName: 'Gabriel Magnan Portfolio',
+      url: path,
       images: [
         {
-          url: image,
+          url: '/opengraph-image.png',
           width: 1200,
           height: 630,
-          alt: fullTitle,
-          type: 'image/jpeg',
+          alt: 'Gabriel Magnan, software developer in Montréal',
         },
       ],
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: fullTitle,
-      description,
-      creator: '@gabrielmagnan',
-      images: [image],
-    },
-    robots: {
-      index: !noindex,
-      follow: !noindex,
-      nocache: false,
-      googleBot: {
-        index: !noindex,
-        follow: !noindex,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    verification: {
-      google: GOOGLE_VERIFICATION_CODE,
-      // Add other verification codes as needed (Bing, Yandex, etc.)
-    },
+    twitter: { card: 'summary_large_image' },
   };
 }
 
-export function generateStructuredData() {
-  const personSchema = {
+export function structuredData(content: Content) {
+  return {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Gabriel Magnan',
-    jobTitle: 'Software Developer',
-    url: BASE_URL,
-    image: `${BASE_URL}/assets/profile_picture.webp`,
-    description:
-      'Full-stack software developer specializing in modern web development, with 5 years of experience building scalable applications.',
-    sameAs: [
-      'https://github.com/gabrielmagnan',
-      'https://www.linkedin.com/in/gabriel-magnan/',
-      'https://twitter.com/gabrielmagnan',
-    ],
-    knowsAbout: [
-      'Software Development',
-      'Web Development',
-      'React.js',
-      'Next.js',
-      'TypeScript',
-      'Node.js',
-      'Python',
-      'AWS',
-      'Docker',
-      'GraphQL',
-      'MongoDB',
-      'Firebase',
-    ],
-    knowsLanguage: [
+    '@graph': [
       {
-        '@type': 'Language',
-        name: 'English',
-        alternateName: 'en',
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person`,
+        name: 'Gabriel Magnan',
+        url: SITE_URL,
+        image: `${SITE_URL}/portrait.webp`,
+        jobTitle: 'Software developer',
+        description: content.meta.description,
+        worksFor: { '@type': 'Organization', name: 'Dialogue' },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Montréal',
+          addressRegion: 'QC',
+          addressCountry: 'CA',
+        },
+        knowsAbout: content.technologies.groups.flatMap((group) => group.main),
+        knowsLanguage: ['fr', 'en', 'es'],
+        sameAs: [LINKEDIN_URL, GITHUB_URL],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: 'Gabriel Magnan',
+        url: SITE_URL,
+        inLanguage: 'en',
+        author: { '@id': `${SITE_URL}/#person` },
       },
     ],
-  };
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Gabriel Magnan Portfolio',
-    description:
-      'Professional portfolio of Gabriel Magnan, a software developer specializing in web development.',
-    url: BASE_URL,
-    author: {
-      '@type': 'Person',
-      name: 'Gabriel Magnan',
-    },
-    inLanguage: 'en',
-  };
-
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'Gabriel Magnan - Software Developer',
-    url: BASE_URL,
-    logo: `${BASE_URL}/assets/profile_picture.webp`,
-    description:
-      'Professional software development services specializing in web development.',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'FR',
-    },
-    sameAs: [
-      'https://github.com/gabrielmagnan',
-      'https://www.linkedin.com/in/gabriel-magnan/',
-      'https://twitter.com/gabrielmagnan',
-    ],
-  };
-
-  return {
-    personSchema,
-    websiteSchema,
-    organizationSchema,
   };
 }

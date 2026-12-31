@@ -1,270 +1,86 @@
-'use client';
+import { DownloadResume } from '@/components/download-resume';
+import { ExperiencePanel } from '@/components/experience-panel';
+import { Portrait } from '@/components/portrait';
+import { Rich } from '@/components/rich';
+import { Studies } from '@/components/studies';
+import { en } from '@/content/en';
+import { pageMetadata } from '@/lib/seo';
 
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import profile_picture from '$/assets/profile_picture.webp';
-import { LinkedinIcon } from '@/components/linkedin-icon';
-import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
-import { type TSkill } from '@/types/skill';
-import {
-  fadeInUpAnimation,
-  imageAnimation,
-  staggerContainerAnimation,
-} from '@/utils/animations';
-import { formatDescription } from '@/utils/utils';
-
-const skills: TSkill[] = [
-  {
-    name: 'React.js',
-    iconName: 'reactjs',
-  },
-  {
-    name: 'Next.js',
-    iconName: 'nextjs',
-  },
-  {
-    name: 'TypeScript',
-    iconName: 'typescript',
-  },
-  {
-    name: 'JavaScript',
-    iconName: 'javascript',
-  },
-  {
-    name: 'Python',
-    iconName: 'python',
-  },
-  {
-    name: 'MongoDB',
-    iconName: 'mongodb',
-  },
-  {
-    name: 'Flutter',
-    iconName: 'flutter',
-  },
-  {
-    name: 'iOS',
-    iconName: 'ios',
-  },
-  {
-    name: 'Android',
-    iconName: 'android',
-  },
-  {
-    name: 'Express.js',
-    iconName: 'expressjs',
-  },
-  {
-    name: 'Node.js',
-    iconName: 'nodejs',
-  },
-  {
-    name: 'Firebase',
-    iconName: 'firebase',
-  },
-  {
-    name: 'MySQL',
-    iconName: 'mysql',
-  },
-  {
-    name: 'GCP',
-    iconName: 'googleCloud',
-  },
-  {
-    name: 'AWS',
-    iconName: 'aws',
-  },
-  {
-    name: 'Vercel',
-    iconName: 'vercel',
-  },
-  {
-    name: 'React Native',
-    iconName: 'react_native',
-  },
-  {
-    name: 'Docker',
-    iconName: 'docker',
-  },
-  {
-    name: 'GitHub',
-    iconName: 'github',
-  },
-  {
-    name: 'GitLab',
-    iconName: 'gitlab',
-  },
-  {
-    name: 'GraphQL',
-    iconName: 'graphql',
-  },
-  {
-    name: 'PHP',
-    iconName: 'php',
-  },
-  {
-    name: 'Tag Manager',
-    iconName: 'tag_manager',
-  },
-];
-
-const backgroundText =
-  'I am a full-stack developer with <strong class="font-bold text-black dark:text-white">5 years of experience</strong> in developing scalable web applications. ' +
-  ' My employment history scales across multiple settings; from working for a large enterprise, to creating my own' +
-  ' company, and to most recently working in a fast-paced environment at a startup.' +
-  ' My focus is centered around creating <strong class="font-bold text-black dark:text-white">modern solutions</strong>' +
-  ' with <strong class="font-bold text-black dark:text-white">robust backend</strong> and <strong class="font-bold' +
-  ' text-black dark:text-white">seamless user experience.</strong> ' +
-  ' Most people would describe me as <strong class="font-bold text-black dark:text-white">professional, curious,' +
-  ' logical, and ambitious</strong>. I collaborate efficiently with' +
-  ' diverse teams, am recognised for my <strong class="font-bold text-black dark:text-white">strong coding skills.</strong>';
-
-const profiles = [
-  {
-    name: 'LinkedIn',
-    icon: LinkedinIcon,
-    description: 'Connect with me professionally',
-    url: 'https://www.linkedin.com/in/gabriel-magnan/',
-    color: 'text-blue-500',
-  },
-];
+export const metadata = {
+  ...pageMetadata({ ...en.meta, path: '/' }),
+  title: { absolute: en.meta.title },
+};
 
 export default function Home() {
+  const { intro, resume, technologies, outside } = en;
+
   return (
-    <div className="w-full space-y-16 py-12">
-      <motion.section
-        animate="visible"
-        className="flex flex-col-reverse items-center gap-8 md:flex-row"
-        initial="hidden"
-        variants={staggerContainerAnimation()}
-      >
-        <motion.div
-          className="flex-1 space-y-6"
-          variants={staggerContainerAnimation()}
-        >
-          <div className="space-y-4">
-            <motion.h1
-              className="from-primary bg-gradient-to-r to-purple-600 bg-clip-text text-5xl leading-tight font-bold tracking-tight text-transparent md:leading-[1.2]"
-              variants={fadeInUpAnimation()}
-            >
-              {`Hi, I'm Gabriel Magnan 👋`}
-            </motion.h1>
-            <motion.p
-              className="text-muted-foreground text-xl leading-relaxed"
-              variants={fadeInUpAnimation()}
-            >
-              A passionate Software Developer specializing in building
-              exceptional digital experiences.
-            </motion.p>
-          </div>
-        </motion.div>
-        <motion.div
-          className="relative size-48 md:size-64"
-          variants={imageAnimation()}
-        >
-          <Image
-            fill
-            alt="Gabriel Magnan"
-            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQdHx4eHRoaHSQtJSEkLzYvLy02Mi85OEI2PTZFOT5ZXVlphZmZnHR8goqLlJSL4eLz///2wBDARUXFx4eHh4eHiIiIiIuLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4v/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
-            className="rounded-full object-cover shadow-2xl"
-            loading="lazy"
-            placeholder="blur"
-            quality={75}
-            sizes="(max-width: 768px) 192px, 256px"
-            src={profile_picture}
-            //src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d"
-          />
-          <motion.div
-            animate={{ opacity: 0.1 }}
-            className="from-primary absolute inset-0 rounded-full bg-gradient-to-r to-purple-600"
-            initial={{ opacity: 0 }}
-            transition={{ duration: 1 }}
-          />
-        </motion.div>
-      </motion.section>
-
-      <motion.section
-        className="space-y-8"
-        initial="hidden"
-        variants={staggerContainerAnimation()}
-        viewport={{ once: true, margin: '-100px' }}
-        whileInView="visible"
-      >
-        <motion.h2
-          className="text-center text-3xl font-bold tracking-tight"
-          variants={fadeInUpAnimation()}
-        >
-          About Me
-        </motion.h2>
-        <div className="xs:px-2 grid justify-center gap-8 md:grid-cols-[60%_40%] md:px-4">
-          <motion.div variants={fadeInUpAnimation()}>
-            <Card className="bg-card/50 h-full space-y-4 p-6 backdrop-blur-sm">
-              <h3 className="text-xl font-semibold">Background</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {formatDescription(backgroundText)}
-              </p>
-            </Card>
-          </motion.div>
-          <motion.div variants={fadeInUpAnimation()}>
-            <Card className="bg-card/50 h-full space-y-4 p-6 backdrop-blur-sm">
-              <h3 className="text-xl font-semibold">Skills</h3>
-              <div className="flex flex-wrap gap-2">
-                {skills.map((skill: TSkill) => (
-                  <Badge key={skill.name} icon={skill.iconName} variant="skill">
-                    {skill.name}
-                  </Badge>
-                ))}
-              </div>
-            </Card>
-          </motion.div>
+    <>
+      <section className="grid gap-7 pt-8 pb-11 desk:grid-cols-2 desk:grid-rows-[auto_auto] desk:gap-x-14 desk:gap-y-8 desk:pt-14 desk:pb-17">
+        <div className="flex items-center gap-5 desk:gap-8 desk:self-end">
+          <Portrait alt={intro.portrait} />
+          <h1 className="text-[clamp(46px,5.4vw,78px)] leading-none tracking-[-.03em] whitespace-nowrap">
+            {intro.greeting[0]} <br />
+            {intro.greeting[1]}
+          </h1>
         </div>
-      </motion.section>
+        <div className="space-y-4 text-[19px] leading-[1.55] text-mute first:*:text-soft desk:row-span-2 desk:self-center desk:text-[21px] [&_b]:text-white">
+          {intro.text.map((paragraph) => (
+            <p key={paragraph}>
+              <Rich text={paragraph} />
+            </p>
+          ))}
+        </div>
+        <DownloadResume className="self-start justify-self-start" {...resume} />
+      </section>
 
-      <motion.section
-        className="space-y-8"
-        initial="hidden"
-        variants={staggerContainerAnimation()}
-        viewport={{ once: true, margin: '-100px' }}
-        whileInView="visible"
+      <section
+        aria-labelledby="experience-title"
+        className="grid gap-6 desk:grid-cols-2"
+        id="experience"
       >
-        <motion.h2
-          className="text-center text-3xl font-bold tracking-tight"
-          variants={fadeInUpAnimation()}
-        >
-          Where to Find Me
-        </motion.h2>
-        <motion.div
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-          variants={staggerContainerAnimation()}
-        >
-          {profiles.map((profile) => {
-            const Icon = profile.icon;
-            return (
-              <motion.a
-                key={profile.name}
-                className="group"
-                href={profile.url}
-                rel="noopener noreferrer"
-                target="_blank"
-                variants={fadeInUpAnimation()}
-              >
-                <Card className="bg-card/50 h-full p-6 backdrop-blur-sm">
-                  <div className="space-y-4">
-                    <Icon className={`size-8 ${profile.color}`} />
-                    <div>
-                      <h3 className="text-xl font-semibold">{profile.name}</h3>
-                      <p className="text-muted-foreground">
-                        {profile.description}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              </motion.a>
-            );
-          })}
-        </motion.div>
-      </motion.section>
-    </div>
+        <h2 className="sr-only" id="experience-title">
+          {en.experienceTitle}
+        </h2>
+        {en.experiences.map((experience) => (
+          <ExperiencePanel key={experience.id} experience={experience} />
+        ))}
+      </section>
+
+      <section className="pt-18 desk:pt-26">
+        <h2 className="mb-7.5 text-[34px]">{technologies.title}</h2>
+        <div className="grid grid-cols-2 gap-x-5.5 gap-y-8.5 desk:grid-cols-5 desk:gap-x-7">
+          {technologies.groups.map((group) => (
+            <div key={group.name}>
+              <h3 className="mb-4 border-b border-line pb-3.5 text-base font-bold tracking-normal text-mute">
+                {group.name}
+              </h3>
+              <ul className="text-xl leading-normal font-bold tracking-[-.01em] desk:text-[23px]">
+                {group.main.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+              <ul className="mt-1.5 leading-[1.65] text-faint">
+                {group.others.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="grid gap-10 pt-16 pb-18 desk:grid-cols-2 desk:gap-12 desk:pt-22 desk:pb-24">
+        <Studies studies={en.studies} />
+        <section>
+          <h2 className="mb-4.5 text-[26px]">{outside.title}</h2>
+          <div className="space-y-3.5 text-mute">
+            {outside.text.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

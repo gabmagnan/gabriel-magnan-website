@@ -1,28 +1,6 @@
-import { BASE_URL } from '@/env-constants';
-import type { MetadataRoute } from 'next';
+import { type MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date();
-  const staticDate = new Date('2025-04-12T00:00:00Z');
-
-  return [
-    {
-      url: BASE_URL,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/resume`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/contact`,
-      lastModified: staticDate,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-  ];
+  return ['', '/about', '/contact'].map((path) => ({ url: SITE_URL + path }));
 }
